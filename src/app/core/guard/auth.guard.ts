@@ -40,9 +40,6 @@ export class AuthGuard  {
         hasDroit = true;
       }
     });
-   // if (token.includes(DROIT_SUPER_ADMIN)) {
-      hasDroit = true;
-//    }
     if (hasDroit) {
       return true;
     } else {
@@ -61,6 +58,7 @@ export class AuthGuard  {
         // si l'utilisateur n'a pas les droits, renvoyer vers la page de refus d'accès
         this.router.navigate(['/nav/chiffre-affaire']);
       }*/
+      this.router.navigate(['/login']);
       return false;
     }
   }
