@@ -7,6 +7,11 @@
 
 # dependencies
 /node_modules
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
 
 # IDEs and editors
 /.idea
@@ -30,7 +35,7 @@
 /connect.lock
 /coverage
 /libpeerconnection.log
-npm-debug.log
+yarn-error.log
 testem.log
 /typings
 

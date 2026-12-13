@@ -1,8 +1,7 @@
-import {Injectable} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {HTTP_INTERCEPTORS, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest} from '@angular/common/http';
 
 import {Observable} from 'rxjs';
-import {Router} from '@angular/router';
 import { AuthTokenStorageService } from '../authentication/auth-token-storage.service';
 
 const TOKEN_KEY_HEADER = 'Authorization';
@@ -12,8 +11,7 @@ const TOKEN_KEY_HEADER = 'Authorization';
  */
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(private token: AuthTokenStorageService) {
-  }
+  private token = inject(AuthTokenStorageService);
 
   /**
    * Fonction qui ajoute le bon header correspondant et le token JWT avant l'envoi de
@@ -21,7 +19,7 @@ export class AuthInterceptor implements HttpInterceptor {
    * @param req: la requête HTTP interceptée
    * @param next: HTTP handler
    */
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     let headerReq = req;
     const token = this.token.getToken();
     if (token !== null) {

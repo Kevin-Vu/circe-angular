@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
@@ -9,10 +9,7 @@ import { Client } from 'src/app/shared/interfaces/client';
   providedIn: 'root'
 })
 export class AuthJSessionIdService {
-
-
-
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   /**
    * Login
@@ -30,8 +27,8 @@ export class AuthJSessionIdService {
   /**
    * Logout
    */
-  logout(): Observable<any> {
-    return this.http.post<any>(environment.BACKEND_URL + '/api/logout', null);
+  logout(): Observable<unknown> {
+    return this.http.post<unknown>(environment.BACKEND_URL + '/api/logout', null);
   }
 
 }

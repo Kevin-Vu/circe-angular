@@ -2,7 +2,7 @@
   <mat-sidenav #appDrawer mode="side" opened="true">
     <div mat-list-item class="sidenav-head">
       <div>
-        <img height="50" width="50" src="/assets/logo.png">
+        <img height="50" width="50" src="/assets/logo.png" alt="">
       </div>
       <div class="sidenav-item">
         CIRCE
@@ -11,41 +11,41 @@
 
     <mat-nav-list style="margin-top: 50px">
     
-      <a mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 0 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(0)">
+      <button type="button" mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 0 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(0)">
         <div style="display: flex; flex-direction: row; justify-content: flex-start;">
           <mat-icon class="routeIcon">dashboard</mat-icon>
           <div style="color:white; margin-left: 16px;">
             Dashboard
           </div>
         </div>
-      </a>
+      </button>
 
-      <a mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 1 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(1)">
+      <button type="button" mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 1 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(1)">
         <div style="display: flex; flex-direction: row; justify-content: flex-start;">
           <mat-icon class="routeIcon">receipt</mat-icon>
           <div style="color:white; margin-left: 16px;">
             Factures         
           </div>
         </div>
-      </a>
+      </button>
 
-      <a mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 2 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(2)">
+      <button type="button" mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 2 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(2)">
         <div style="display: flex; flex-direction: row; justify-content: flex-start;">
           <mat-icon class="routeIcon">folder</mat-icon>
           <div style="color:white; margin-left: 16px;">
             Fichiers         
           </div>
         </div>
-      </a>
+      </button>
 
-      <a mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 3 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(3)">
+      <button type="button" mat-list-item class="sidenav-menu-item" [ngStyle]="{ 'background-color' : matListItemClicked === 3 ? '#2565AE' : 'transparent'}" (click)="goToMatItem(3)">
         <div style="display: flex; flex-direction: row; justify-content: flex-start;">
           <mat-icon class="routeIcon">event</mat-icon>
           <div style="color:white; margin-left: 16px;">
             Calendrier         
           </div>
         </div>        
-      </a>
+      </button>
     </mat-nav-list>
 
     <mat-toolbar>
@@ -53,7 +53,7 @@
       </mat-toolbar-row>
       <mat-toolbar-row>
         <div style="display: flex; flex-direction: row;">
-          <img style="cursor: pointer" src="https://material.angular.io/assets/img/examples/shiba1.jpg">  
+          <img style="cursor: pointer" src="https://material.angular.io/assets/img/examples/shiba1.jpg" alt="">  
           <div style="margin-left: 12px;">Aude PALMIER</div>
         </div>
         <div>

@@ -1,9 +1,10 @@
-FROM node:12.7-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /usr/src/app
-COPY package.json ./
-RUN npm install
+RUN corepack enable
+COPY package.json yarn.lock .yarnrc.yml ./
+RUN yarn install --immutable
 COPY . .
-RUN npm run ng build -- --prod
+RUN yarn build --configuration production
 
-FROM nginx:1.17.1-alpine
+FROM nginx:stable-alpine
 COPY --from=build /usr/src/app/dist/circe-angular /usr/share/nginx/html

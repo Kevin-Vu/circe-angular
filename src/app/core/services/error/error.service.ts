@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthTokenStorageService } from '../../authentication/auth-token-storage.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -8,14 +9,12 @@ import { TranslateService } from '@ngx-translate/core';
   providedIn: 'root'
 })
 export class ErrorService {
+  private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
+  private translateService = inject(TranslateService);
+  private token = inject(AuthTokenStorageService);
 
-  constructor(private router: Router,
-              private snackBar: MatSnackBar,
-              private translateService: TranslateService,
-              private token: AuthTokenStorageService) { }
-
-
-  handleError(err: any): void {
+  handleError(err: HttpErrorResponse): void {
     if (err.status === 401 && this.token.isJWTExpired()) {
       if (this.router.url !== '/login' && this.router.url !== '/login') {
         // suppression du token
@@ -29,8 +28,8 @@ export class ErrorService {
     }
 
     // Others errors, display an error message
-    if (err.error[this.translateService.getDefaultLang()]) {
-      this.openSnackBar(err.error[this.translateService.getDefaultLang()]);
+    if (err.error[this.translateService.getFallbackLang()]) {
+      this.openSnackBar(err.error[this.translateService.getFallbackLang()]);
     } else {
       this.openSnackBar(err.error.message);
     }
