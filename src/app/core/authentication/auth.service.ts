@@ -10,7 +10,7 @@ const httpOptions = {
 export interface SignInResponse {
   token: string;
   login: string;
-  roles: string;
+  rights: string[];
 }
 
 @Injectable({

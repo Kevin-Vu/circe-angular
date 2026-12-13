@@ -59,7 +59,9 @@
         <div>
           <mat-icon title="Settings" style="cursor: pointer; margin-right: 16px;">email</mat-icon>
           <mat-icon title="Settings" style="cursor: pointer; margin-right: 16px;">settings</mat-icon>
-          <mat-icon title="Disconnect" style="cursor: pointer;" (click)="logout()">exit_to_app</mat-icon>
+          <button type="button" class="logout-button" title="Disconnect" aria-label="Disconnect" (click)="logout()">
+            <mat-icon>exit_to_app</mat-icon>
+          </button>
         </div>
       </mat-toolbar-row>
     </mat-toolbar>

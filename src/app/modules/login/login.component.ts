@@ -33,7 +33,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.loginForm = this.loginFormBuilder.group({
       username: ['', [
         Validators.required,
-        ValidationService.noSpaceValidator,
+        ValidationService.noSpaceValidator(),
       ]],
       password: ['', [Validators.required]]
     });
@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
         data => {
           this.stockageToken.saveToken(data.token);
           this.stockageToken.saveLoginUtilisateur(data.login);
-          this.stockageToken.saveRoles(data.roles);
+          this.stockageToken.saveRoles(data.rights.join(','));
           this.stockageToken.saveJWTExpirationTime();
           this.router.navigate(['tabs/dashboard']);
         },
