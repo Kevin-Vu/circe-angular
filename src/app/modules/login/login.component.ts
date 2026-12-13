@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthTokenStorageService } from 'src/app/core/authentication/auth-token-storage.service';
@@ -10,27 +10,23 @@ import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatFormField } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss'],
-    standalone: true,
-    imports: [MatCard, MatCardTitle, MatCardContent, FormsModule, ReactiveFormsModule, MatFormField, MatInput, MatButton, TranslateModule]
+    imports: [MatCard, MatCardTitle, MatCardContent, FormsModule, ReactiveFormsModule, MatFormField, MatInput, MatButton, TranslatePipe]
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, AfterViewInit {
+  private router = inject(Router);
+  loginFormBuilder = inject(UntypedFormBuilder);
+  authenticationService = inject(AuthService);
+  clientService = inject(ClientService);
+  private errorService = inject(ErrorService);
+  private stockageToken = inject(AuthTokenStorageService);
 
   loginForm: UntypedFormGroup;
-
-  constructor(
-    private router: Router,
-    public loginFormBuilder: UntypedFormBuilder,
-    public authenticationService: AuthService,
-    public clientService: ClientService,
-    private errorService: ErrorService,
-    private stockageToken: AuthTokenStorageService
-    ) { }
 
   ngOnInit(): void {
     this.router.navigate(['tabs/dashboard']);

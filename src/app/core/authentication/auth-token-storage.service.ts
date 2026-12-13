@@ -1,5 +1,5 @@
-import {Injectable} from '@angular/core';
-import * as moment from 'moment';
+import { Injectable, inject } from '@angular/core';
+import moment from 'moment';
 import {Observable, Subject} from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Router } from '@angular/router';
@@ -16,10 +16,9 @@ const JWT_TIME_KEY = 'jwt-time';
   providedIn: 'root'
 })
 export class AuthTokenStorageService {
-  private authChange = new Subject<boolean>();
+  private route = inject(Router);
 
-  constructor(private route: Router) {
-  }
+  private authChange = new Subject<boolean>();
 
   /**
    * Effacement des données d'authentification

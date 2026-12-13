@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { ActivatedRouteSnapshot, Router, UrlTree } from '@angular/router';
+import { Observable } from 'rxjs';
 import { ClientService } from '../services/client/client.service';
-import { take, mergeMap } from 'rxjs/operators';
-import { Client } from 'src/app/shared/interfaces/client';
 import { AuthTokenStorageService } from '../authentication/auth-token-storage.service';
 
 
@@ -11,19 +9,17 @@ import { AuthTokenStorageService } from '../authentication/auth-token-storage.se
   providedIn: 'root'
 })
 export class AuthGuard  {
-
-  constructor(private router: Router,
-              readonly clientService: ClientService,
-              public stockageTokenService: AuthTokenStorageService){}
+  private router = inject(Router);
+  readonly clientService = inject(ClientService);
+  stockageTokenService = inject(AuthTokenStorageService);
 
   /**
    * Autorise ou non l'accès à un URL donné
    * Autorise l'accès que si l'utilisateur a au moins un des rôles demandés
    * Si l'accès est refusé, renvoie l'utilisateur à la page de login
    * @param route:la route désirée
-   * @param state: état du router à un moment donnée
    */
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot):
+  canActivate(route: ActivatedRouteSnapshot):
     Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     const expectedRole: string[] = route.data.expectedRole;
     let hasDroit = false;

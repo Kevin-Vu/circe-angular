@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AuthGuard } from './core/guard/auth.guard';
 import { LoginComponent } from './modules/login/login.component';
 
@@ -16,8 +15,8 @@ export const APP_ROUTES: Routes = [
     data: {
       expectedRole: ['RIGHT_ADMIN'],
     },
-    loadComponent: () =>
-    import('./modules/sidebar/sidebar.component').then(m => m.SideBarComponent)
+    loadChildren: () =>
+    import('./modules/sidebar/sidebar.module').then(m => m.SidebarModule)
   },
   {
       path      : 'login',

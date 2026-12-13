@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { share, catchError } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { Client } from 'src/app/shared/interfaces/client';
 
@@ -9,11 +9,12 @@ import { Client } from 'src/app/shared/interfaces/client';
   providedIn: 'root'
 })
 export class ClientService {
+  private http = inject(HttpClient);
 
   private observableClient: BehaviorSubject<Client>;
   public currentClient: Observable<Client>;
 
-  constructor(private http: HttpClient) {
+  constructor() {
     this.observableClient = new BehaviorSubject<Client>(JSON.parse(localStorage.getItem('currentClient')));
     this.currentClient = this.observableClient.asObservable();
   }
@@ -33,7 +34,7 @@ export class ClientService {
 
   getCurrentClient(): Observable<Client> {
     return this.http.get<Client>(environment.BACKEND_URL + '/api/auth/client/current')
-    .pipe(catchError((err: any, caught: Observable<Client>) => of(null)));
+    .pipe(catchError(() => of(null)));
   }
 
   /**

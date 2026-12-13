@@ -1,5 +1,5 @@
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HttpXsrfTokenExtractor } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -7,10 +7,9 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class CustomHttpInterceptor implements HttpInterceptor {
+  readonly tokenExtractor = inject(HttpXsrfTokenExtractor);
 
-  constructor(readonly tokenExtractor: HttpXsrfTokenExtractor) { }
-
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
 
     /*
     withCredentials : allow the browser to send cookies, needed since Spring (J2EE in general)
